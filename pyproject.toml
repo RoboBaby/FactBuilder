@@ -1,0 +1,142 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factbuilder"
+version = "0.1.0"
+description = "Production-grade knowledge extraction system with 25 locked predicates, strict schema validation, and IVS-based ranking"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Team", email = "team@example.com"}
+]
+keywords = [
+    "knowledge extraction",
+    "fact extraction",
+    "information retrieval",
+    "structured outputs",
+    "deduplication",
+    "llm"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "psycopg2-binary>=2.9.9",
+    "SQLAlchemy>=2.0.23",
+    "pgvector>=0.2.3",
+    "openai>=1.10.0",
+    "anthropic>=0.18.0",
+    "jsonschema>=4.20.0",
+    "pydantic>=2.5.3",
+    "sentence-transformers>=2.3.1",
+    "numpy>=1.24.3",
+    "scikit-learn>=1.3.2",
+    "regex>=2023.12.25",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.3",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.23.2",
+    "black>=23.12.1",
+    "flake8>=7.0.0",
+    "mypy>=1.8.0",
+]
+
+nlp = [
+    "spacy>=3.7.2",
+    "nltk>=3.8.1",
+]
+
+faiss = [
+    "faiss-cpu>=1.7.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/factbuilder"
+Documentation = "https://github.com/yourusername/factbuilder#readme"
+Repository = "https://github.com/yourusername/factbuilder"
+Issues = "https://github.com/yourusername/factbuilder/issues"
+
+[tool.setuptools]
+packages = ["core", "workers", "schema", "database", "plugins"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pgvector.*",
+    "anthropic.*",
+    "sentence_transformers.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--verbose",
+    "--cov=core",
+    "--cov=workers",
+    "--cov=schema",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+]
+
+[tool.coverage.run]
+source = ["core", "workers", "schema", "database"]
+omit = [
+    "*/tests/*",
+    "*/examples/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

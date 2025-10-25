@@ -1,0 +1,64 @@
+{
+  "pool_id": 2,
+  "name": "cooking",
+  "description": "Cooking, recipes, and culinary techniques",
+  "domain_qualifiers": {
+    "doneness": {
+      "type": "string",
+      "enum": ["rare", "medium_rare", "medium", "medium_well", "well_done"],
+      "description": "Meat doneness level"
+    },
+    "internal_temp_c": {
+      "type": "number",
+      "description": "Internal temperature for doneness in Celsius"
+    },
+    "grind_size": {
+      "type": "string",
+      "enum": ["extra_fine", "fine", "medium", "coarse", "extra_coarse"],
+      "description": "Grind size for coffee, spices, etc."
+    },
+    "heat_level": {
+      "type": "string",
+      "enum": ["low", "medium_low", "medium", "medium_high", "high"],
+      "description": "Cooking heat level"
+    },
+    "texture": {
+      "type": "string",
+      "description": "Desired texture outcome (e.g., 'crispy', 'tender', 'al dente')"
+    },
+    "consistency": {
+      "type": "string",
+      "description": "Consistency of mixture/sauce (e.g., 'thick', 'smooth', 'chunky')"
+    },
+    "fermentation_time_h": {
+      "type": "number",
+      "description": "Fermentation time in hours"
+    },
+    "resting_time_min": {
+      "type": "number",
+      "description": "Resting time in minutes (for dough, meat, etc.)"
+    }
+  },
+  "salience_patterns": {
+    "positive": [
+      "\\b(technique|method|process)\\b",
+      "\\b(consistency|texture|doneness)\\b",
+      "\\b(season|marinate|brine)\\b",
+      "\\b(reduce|thicken|emulsify)\\b",
+      "\\b(caramelize|sear|brown)\\b"
+    ],
+    "negative": [
+      "\\b(meal kit|subscription|delivery)\\b",
+      "\\b(cookbook|course sale|masterclass)\\b"
+    ]
+  },
+  "entity_whitelist": [
+    "ingredient", "food", "mixture", "tool", "equipment", "technique",
+    "recipe", "procedure"
+  ],
+  "price_allowed": false,
+  "required_qualifiers": {
+    "temperature": ["temperature_c"],
+    "ratio": ["ratio", "unit"]
+  }
+}

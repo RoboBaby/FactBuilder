@@ -1,0 +1,59 @@
+{
+  "pool_id": 1,
+  "name": "fitness",
+  "description": "Fitness, exercise, and mobility content",
+  "domain_qualifiers": {
+    "grip_width_cm": {
+      "type": "number",
+      "description": "Grip width for barbell/dumbbell exercises in cm"
+    },
+    "stance_width_cm": {
+      "type": "number",
+      "description": "Stance width for squats, deadlifts, etc. in cm"
+    },
+    "tempo": {
+      "type": "string",
+      "description": "Exercise tempo notation (e.g., '3-1-2-0' for eccentric-pause-concentric-pause)"
+    },
+    "rom": {
+      "type": "string",
+      "enum": ["full", "partial", "1/4", "1/2", "3/4"],
+      "description": "Range of motion"
+    },
+    "intensity": {
+      "type": "string",
+      "enum": ["light", "moderate", "heavy", "max"],
+      "description": "Intensity level"
+    },
+    "muscle_group": {
+      "type": "string",
+      "description": "Primary muscle group targeted"
+    },
+    "mobility_plane": {
+      "type": "string",
+      "enum": ["flexion", "extension", "abduction", "adduction", "rotation"],
+      "description": "Movement plane for mobility work"
+    }
+  },
+  "salience_patterns": {
+    "positive": [
+      "\\b(form|technique|alignment|cue)\\b",
+      "\\b(muscle activation|engagement|contraction)\\b",
+      "\\b(mobility|flexibility|range of motion)\\b",
+      "\\b(progression|regression|modification)\\b"
+    ],
+    "negative": [
+      "\\b(supplement|protein powder|pre-workout)\\b(?! (timing|dosage))",
+      "\\b(gym membership|equipment sale)\\b"
+    ]
+  },
+  "entity_whitelist": [
+    "exercise", "pose", "technique", "body_part", "joint", "muscle",
+    "equipment", "movement"
+  ],
+  "price_allowed": false,
+  "required_qualifiers": {
+    "angle": ["angle_deg", "side"],
+    "reps": ["reps"]
+  }
+}

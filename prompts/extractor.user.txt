@@ -1,0 +1,12 @@
+Pool: {pool_id}
+Language: {lang}
+
+Extract facts from the following content. Follow the policies and output JSON ONLY.
+
+NARRATIVE
+---------
+{narrative}
+
+TRANSCRIPT
+----------
+{transcript}

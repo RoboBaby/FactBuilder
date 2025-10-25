@@ -1,0 +1,65 @@
+{
+  "pool_id": 3,
+  "name": "diy",
+  "description": "DIY, home improvement, and maker projects",
+  "domain_qualifiers": {
+    "grit": {
+      "type": "integer",
+      "description": "Sandpaper grit number"
+    },
+    "drill_speed_rpm": {
+      "type": "integer",
+      "description": "Drill speed in RPM"
+    },
+    "torque_nm": {
+      "type": "number",
+      "description": "Torque setting in Newton-meters"
+    },
+    "blade_type": {
+      "type": "string",
+      "description": "Type of saw blade or cutting tool"
+    },
+    "finish_type": {
+      "type": "string",
+      "enum": ["matte", "satin", "semi_gloss", "gloss", "high_gloss"],
+      "description": "Finish type for paint/stain"
+    },
+    "dry_time_h": {
+      "type": "number",
+      "description": "Drying time in hours"
+    },
+    "cure_time_h": {
+      "type": "number",
+      "description": "Curing time in hours"
+    },
+    "thickness_mm": {
+      "type": "number",
+      "description": "Material thickness in millimeters"
+    },
+    "spacing_cm": {
+      "type": "number",
+      "description": "Spacing between elements in centimeters"
+    }
+  },
+  "salience_patterns": {
+    "positive": [
+      "\\b(technique|method|approach)\\b",
+      "\\b(measure|mark|level|square)\\b",
+      "\\b(cut|drill|sand|glue|clamp)\\b",
+      "\\b(safety|protect|ventilate)\\b",
+      "\\b(tolerance|precision|alignment)\\b"
+    ],
+    "negative": [
+      "\\b(tool sale|discount|coupon)\\b",
+      "\\b(hardware store|lumber yard)\\b(?! (technique|tip))"
+    ]
+  },
+  "entity_whitelist": [
+    "tool", "equipment", "device", "material", "technique", "procedure",
+    "method", "measurement"
+  ],
+  "price_allowed": false,
+  "required_qualifiers": {
+    "has_step": ["step_index"]
+  }
+}

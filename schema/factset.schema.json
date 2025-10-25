@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FactSet",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": { "type": "string" },
+        "creator_id": { "type": "string" },
+        "pool_id": { "type": "integer" },
+        "lang": { "type": "string" },
+        "duration_s": { "type": "number" }
+      },
+      "required": ["source_id"]
+    },
+    "facts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Fact" },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "dropped_spans": {
+      "description": "Text spans intentionally skipped by the salience gate.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/Dropped" }
+    }
+  },
+  "required": ["facts"],
+  "$defs": {
+    "Fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class": { "enum": ["definition","constraint","mechanism","procedure","measurement","exception"] },
+        "predicate": {
+          "enum": ["is_a","aka","part_of","requires","must","should","avoid","contraindicated_for","causes","prevents","increases","reduces","works_by","has_step","precondition","postcondition","has_value","has_range","angle","time","temperature","reps","ratio","warning","failure_mode"]
+        },
+        "subject_text": { "type": "string", "minLength": 1 },
+        "subject_type": { "enum": ["concept","category","pose","exercise","technique","procedure","step","movement","body_part","joint","muscle","ingredient","food","mixture","tool","equipment","device","software","dataset","model","method","metric","parameter","measurement","condition","symptom","risk","benefit","population","product","brand","organization","person","location","environment","material","chemical","recipe","event","other"] },
+        "object_text": { "type": "string" },
+        "object_type": { "enum": ["concept","category","pose","exercise","technique","procedure","step","movement","body_part","joint","muscle","ingredient","food","mixture","tool","equipment","device","software","dataset","model","method","metric","parameter","measurement","condition","symptom","risk","benefit","population","product","brand","organization","person","location","environment","material","chemical","recipe","event","other","none"] },
+        "qualifiers": { "$ref": "#/$defs/Qualifiers" },
+        "evidence": { "$ref": "#/$defs/Evidence" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "required": ["class","predicate","subject_text","subject_type","evidence"]
+    },
+    "Qualifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "angle_deg": { "type": "number" },
+        "time_s": { "type": "number" },
+        "duration_s": { "type": "number" },
+        "temperature_c": { "type": "number" },
+        "reps": { "type": "integer" },
+        "sets": { "type": "integer" },
+        "rest_s": { "type": "number" },
+        "load_kg": { "type": "number" },
+        "distance_m": { "type": "number" },
+        "weight_kg": { "type": "number" },
+        "ratio": { "type": "number" },
+        "range_min": { "type": "number" },
+        "range_max": { "type": "number" },
+        "unit": { "type": "string" },
+        "side": { "enum": ["left","right","both","n/a"] },
+        "plane": { "enum": ["sagittal","coronal","transverse","n/a"] },
+        "condition": { "type": "string" },
+        "audience": { "enum": ["beginner","intermediate","advanced","general"] },
+        "step_index": { "type": "integer" },
+        "step_count": { "type": "integer" },
+        "equipment": { "type": "string" },
+        "domain_qualifiers": {
+          "type": "object",
+          "description": "Per-pool additions, e.g., doneness, grind_size, grip_width",
+          "additionalProperties": { "type": ["string","number","integer","boolean"] }
+        }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_s": { "type": "number" },
+        "end_s": { "type": "number" },
+        "span": { "type": "string", "minLength": 1 },
+        "start_char": { "type": "integer" },
+        "end_char": { "type": "integer" }
+      },
+      "required": ["span"]
+    },
+    "Dropped": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reason": { "enum": ["pricing","cta_promo","platform_meta","schedule_logistics","greeting_smalltalk","off_topic","hedged_uncertain"] },
+        "span": { "type": "string" }
+      },
+      "required": ["reason","span"]
+    }
+  }
+}
